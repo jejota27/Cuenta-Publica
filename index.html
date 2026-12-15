@@ -127,6 +127,8 @@ img{max-width:100%}
 .av div{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
 .av i{display:block;height:100%;background:var(--verde2)}
 .nota{font-size:15px;border-left:4px solid var(--peri);padding-left:10px}
+.foto{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--line)}
+.card .foto{margin-bottom:4px}
 .none{padding:36px;text-align:center;color:var(--mute)}
 </style>
 <section class="band" id="proyectos">
@@ -164,6 +166,7 @@ img{max-width:100%}
 .ev summary{cursor:pointer;font-weight:600;color:var(--salvia);min-height:36px;display:inline-flex;align-items:center}
 .ev details p{margin:4px 0 0;color:#dfe7e3}
 .ev details a{color:var(--lila)}
+.ev .foto{max-width:520px;margin-top:12px;background:#2c4252}
 .vacio{color:var(--salvia);margin-top:20px}
 </style>
 <section class="band cp" id="cuenta-publica">
@@ -274,6 +277,9 @@ function csv(text){
   return rows.filter(r=>r.some(v=>v.trim())).map(r=>{const o={};h.forEach((k,i)=>{o[k]=(r[i]??'').trim()});return o});
 }
 const get=(o,...ks)=>{for(const k of ks){for(const key in o){if(key.startsWith(k)&&o[key])return o[key]}}return ''};
+/* Imagen: link de Google Drive (compartido con cualquiera que tenga el enlace), link https a una imagen, o archivo subido al repositorio (ej. fotos/ayudantia.jpg) */
+function imgUrl(u){u=String(u??'').trim();if(!u)return '';let m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/)||u.match(/docs\.google\.com\/uc\?(?:export=\w+&)?id=([\w-]{10,})/);if(m)return 'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1600';if(/^https:\/\//i.test(u))return u;if(/^[\w\-\/. ]+\.(jpe?g|png|webp|gif)$/i.test(u)&&!u.includes('..'))return u;return ''}
+const foto=(u,alt)=>{const s=imgUrl(u);return s?`<img class="foto" src="${esc(s)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer">`:''};
 const oculto=o=>['no','n','false','0'].includes(norm(get(o,'mostrar')));
 
 function fromSheetP(rows){
@@ -282,13 +288,13 @@ function fromSheetP(rows){
     pilares:Object.keys(o).filter(k=>k.startsWith('pilar')).map(k=>o[k]).filter(Boolean),
     origen:cap(get(o,'origen'))||'Del programa',estado:cap(get(o,'estado'))||'Por iniciar',
     avance:Math.max(0,Math.min(100,parseFloat(String(get(o,'avance')).replace('%','').replace(',','.'))||0)),
-    nota:get(o,'nota')
+    nota:get(o,'nota'),imagen:get(o,'imagen')
   }));
 }
 function fromSheetC(rows){
   return rows.filter(o=>!oculto(o)&&get(o,'titulo')).map(o=>({
     fecha:get(o,'fecha'),tipo:norm(get(o,'tipo')).startsWith('hecho')?'Hecho clave':'Actividad',
-    titulo:get(o,'titulo'),desc:get(o,'descripcion'),proyecto:get(o,'proyecto'),enlace:get(o,'enlace')
+    titulo:get(o,'titulo'),desc:get(o,'descripcion'),proyecto:get(o,'proyecto'),enlace:get(o,'enlace'),imagen:get(o,'imagen')
   }));
 }
 function fixOrigen(x){const n=norm(x.origen);x.origen=n.startsWith('adapt')?'Adaptado':n.startsWith('nuev')?'Nuevo':'Del programa';const e=Object.keys(EST).find(k=>norm(k)===norm(x.estado));x.estado=e||'Por iniciar';return x}
@@ -319,6 +325,7 @@ function board(){
 }
 function card(x){
   return `<article class="card" id="p-${esc(x.id)}">
+   ${foto(x.imagen,x.nombre)}
    <div class="ic">${x.pilares.map(icon).join('')}</div>
    <h3>${esc(x.nombre)}</h3>
    <p>${esc(x.desc)}</p>
@@ -346,6 +353,7 @@ function timeline(){
       <h3>${esc(c.titulo)}</h3>
       <div class="meta"><span class="k ${c.tipo==='Hecho clave'?'h':''}">${esc(c.tipo)}</span>${p?`<a class="k p" href="#p-${esc(p.id)}" data-go="${esc(p.id)}">${esc(p.nombre)}</a>`:''}</div>
       ${c.desc||link?`<details><summary>Ver descripción</summary><p>${esc(c.desc)}${link}</p></details>`:''}
+      ${foto(c.imagen,c.titulo)}
     </div></article>`;
   });
   $('#tl').innerHTML=h;
@@ -370,6 +378,7 @@ $('#fQ').addEventListener('input',e=>{F.q=e.target.value;cards()});
 $('#tipoChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;F.t=b.dataset.t;document.querySelectorAll('#tipoChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));timeline()});
 $('#tl').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();F.p='';F.o='';F.e='';F.q='';$('#fO').value='';$('#fE').value='';$('#fQ').value='';setP('');const el=document.getElementById('p-'+a.dataset.go);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.borderColor='var(--rosa)';setTimeout(()=>el.style.borderColor='',1800)}});
 
+document.addEventListener('error',e=>{if(e.target.classList?.contains('foto'))e.target.remove()},true);
 /* ---- Carga ---- */
 const D=window.DATOS||{proyectos:[],cuenta:[]};
 PR=D.proyectos.map(x=>fixOrigen({...x}));CU=D.cuenta.slice();
