@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuenta pública Vilu</title>
+<meta name="claude:search" content="Página pública de seguimiento del programa de una Consejería Territorial estudiantil de Ingeniería. Muestra los proyectos ordenados por pilares con íconos circulares de colores, su estado y avance, y una cuenta pública por fecha con actividades y hechos clave. Incluye un botón para enviar solicitudes e inquietudes. Parecida a un tablero de rendición de cuentas o seguimiento de promesas de campaña.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/vida.png">
+<style>
+:root{color-scheme:light dark;--verde:#0a7560;--verde2:#3aaf7d;--menta:#d3f2e0;--salvia:#b0d6c1;--crema:#f3f1ef;--tinta:#192936;--rosa:#ff45ca;--naranja:#fe3e00;--peri:#7e95eb;--lila:#dcb8fe;--bg:light-dark(#f3f1ef,#122420);--ink:light-dark(#192936,#f3f1ef);--card:light-dark(#ffffff,#1a312b);--mute:light-dark(#4d5b66,#b7c7c0);--line:light-dark(#d9dedb,#2c4a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:800}
+h2{font-size:clamp(32px,5vw,50px);text-transform:uppercase}
+.sub{font-weight:600;font-size:clamp(19px,2.4vw,24px);margin:6px 0 0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+img{max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:2px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.nav .vilu{height:52px;width:auto}
+.nav ul{display:flex;gap:4px 18px;flex-wrap:wrap;list-style:none;margin:0 0 0 auto;padding:0;font-weight:600}
+.nav a{color:inherit;text-decoration:none;padding:10px 2px;display:inline-block}
+.nav a:hover{color:var(--verde)}
+.nav .cta{background:var(--rosa);color:#fff;padding:10px 16px;border-radius:24px}
+.nav .cta:hover{color:#fff;background:#e636b5}
+@media(max-width:640px){.nav .vilu{height:40px}.nav li:not(:last-child){display:none}}
+</style>
+<nav class="nav" aria-label="Principal">
+  <a href="#inicio"><img class="vilu" src="assets/vilu.png" alt="Vilu, Consejería Territorial Ingeniería + LICC" width="466" height="216"></a>
+  <ul>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#cuenta-publica">Cuenta pública</a></li>
+    <li><a class="cta" href="#solicitudes">Envía tu solicitud</a></li>
+  </ul>
+</nav>
+
+<style>
+.hero{background:var(--verde);color:var(--crema);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center;position:relative}
+.hero h1{font-size:clamp(40px,6.4vw,64px);text-transform:uppercase}
+.hero .sub{color:var(--menta)}
+.hero p.l{max-width:50ch;margin:18px 0 0;color:#e4f3ea}
+.per{margin-top:26px;max-width:460px}
+.per .t{display:flex;justify-content:space-between;font-weight:600;font-size:15px;gap:10px;flex-wrap:wrap}
+.per .tr{height:14px;border-radius:7px;background:#0d5f4f;margin-top:8px;overflow:hidden}
+.per .tr i{display:block;height:100%;background:var(--rosa);border-radius:7px}
+.kpis{display:flex;flex-wrap:wrap;gap:14px 32px;margin-top:24px}
+.kpis div{font-size:15px;color:var(--menta)}
+.kpis b{display:block;font-size:clamp(34px,4.6vw,46px);line-height:1;color:var(--crema)}
+.board{position:relative;z-index:1;background:var(--crema);color:var(--tinta);border:6px solid var(--rosa);border-radius:28px;padding:clamp(16px,2.6vw,28px)}
+.board h3{font-size:22px;text-transform:uppercase}
+.board p{margin:4px 0 16px;color:#4d5b66;font-size:15px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px 10px}
+.pg button{background:none;border:0;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;border-radius:16px;text-align:center}
+.pg button:hover{background:#e4e9e5}
+.pg img,.gen{width:72px;height:72px;border-radius:50%}
+.pg span{font-weight:600;font-size:14px;line-height:1.2}
+.pg small{font-size:13px;color:#4d5b66}
+.gen{display:grid;place-items:center;background:var(--verde);color:var(--crema);font-weight:800;font-size:28px}
+.wave{position:absolute;left:-20px;right:-20px;bottom:18px;height:40px;pointer-events:none}
+.semi{position:absolute;right:-60px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--rosa);opacity:.9;clip-path:inset(0 50% 0 0)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.semi{display:none}}
+</style>
+<header class="band hero" id="inicio">
+  <div class="semi" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <h1>El programa, en marcha</h1>
+      <p class="sub">cuenta pública de la consejería territorial ingeniería + licc</p>
+      <p class="l">Aquí puedes ver qué estamos haciendo de lo que prometimos, qué tuvimos que adaptar y qué cosas nuevas sumamos en el camino. Se actualiza durante todo el periodo.</p>
+      <div class="per">
+        <div class="t"><span id="perTxt">Periodo 2026–2027</span><span id="perPct"></span></div>
+        <div class="tr"><i id="perBar" style="width:0"></i></div>
+      </div>
+      <div class="kpis">
+        <div><b id="kTot">0</b>proyectos</div>
+        <div><b id="kOk">0</b>realizados</div>
+        <div><b id="kCur">0</b>en curso</div>
+        <div><b id="kCta">0</b>hitos en la cuenta pública</div>
+      </div>
+    </div>
+    <div class="board">
+      <h3>Nuestros pilares</h3>
+      <p>Toca un pilar para ver sus proyectos. Un proyecto puede estar en más de uno.</p>
+      <div class="pg" id="pilBoard"></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 Q 37.5 0 75 20 T 150 20 T 225 20 T 300 20 T 375 20 T 450 20 T 525 20 T 600 20 T 675 20 T 750 20 T 825 20 T 900 20 T 975 20 T 1050 20 T 1125 20 T 1200 20" fill="none" stroke="#d3f2e0" stroke-width="7" stroke-linecap="round" opacity=".55"/></svg>
+</header>
+
+<style>
+.fil{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;align-items:center}
+.chip{min-height:44px;padding:4px 14px 4px 6px;border-radius:24px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.chip.t{padding-left:14px}
+.chip img,.chip .gen{width:32px;height:32px;font-size:15px}
+.chip[aria-pressed=true]{border-color:var(--verde);background:var(--verde);color:var(--crema)}
+.fil2{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.fil2 select,.fil2 input{min-height:44px;font-size:16px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 12px}
+.fil2 input{flex:1 1 220px}
+.orig{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:20px;font-size:15px;color:var(--mute)}
+.orig b{font-size:22px;color:var(--ink);margin-right:6px}
+.count{font-size:15px;color:var(--mute);margin:18px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:12px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .ic{display:flex;gap:6px}
+.card .ic img,.card .ic .gen{width:38px;height:38px;font-size:17px}
+.card h3{font-size:21px;line-height:1.15}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{font-size:14px;font-weight:600;padding:3px 10px;border-radius:14px;border:2px solid var(--line);display:inline-flex;align-items:center;gap:6px}
+.tag i{width:10px;height:10px;border-radius:50%}
+.o-Adaptado{border-color:var(--peri)}.o-Nuevo{border-color:var(--rosa)}
+.av{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.av div{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.av i{display:block;height:100%;background:var(--verde2)}
+.nota{font-size:15px;border-left:4px solid var(--peri);padding-left:10px}
+.none{padding:36px;text-align:center;color:var(--mute)}
+</style>
+<section class="band" id="proyectos">
+  <div class="wrap">
+    <h2>Proyectos</h2>
+    <p class="sub">cada uno con su nombre, de qué se trata y cómo va</p>
+    <div class="fil" id="pilChips" role="group" aria-label="Filtrar por pilar"></div>
+    <div class="fil2">
+      <select id="fO" aria-label="Origen"><option value="">Cualquier origen</option><option>Del programa</option><option>Adaptado</option><option>Nuevo</option></select>
+      <select id="fE" aria-label="Estado"><option value="">Cualquier estado</option></select>
+      <input id="fQ" type="search" placeholder="Buscar un proyecto" aria-label="Buscar un proyecto">
+    </div>
+    <div class="orig"><span><b id="oP">0</b>del programa</span><span><b id="oA">0</b>adaptados</span><span><b id="oN">0</b>nuevos</span></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<style>
+.cp{background:var(--tinta);color:var(--crema)}
+.cp .sub{color:var(--salvia)}
+.cp .chip{background:transparent;border-color:#3b5160;color:var(--crema)}
+.cp .chip[aria-pressed=true]{background:var(--crema);color:var(--tinta);border-color:var(--crema)}
+.tl{margin-top:24px;max-width:900px}
+.mes{font-weight:800;text-transform:uppercase;font-size:18px;color:var(--salvia);margin:28px 0 8px}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:16px 0;border-top:2px solid #2c4252}
+.dia{background:var(--crema);color:var(--tinta);border-radius:16px;text-align:center;padding:6px 0;font-weight:800;font-size:26px;line-height:1;height:max-content}
+.dia small{display:block;font-size:13px;font-weight:600}
+.ev h3{font-size:20px;line-height:1.2}
+.ev .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.k{font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--menta);color:var(--tinta)}
+.k.h{background:var(--rosa);color:#fff}
+.k.p{background:transparent;border:2px solid #3b5160;color:var(--crema);text-decoration:none}
+.ev details{margin-top:6px}
+.ev summary{cursor:pointer;font-weight:600;color:var(--salvia);min-height:36px;display:inline-flex;align-items:center}
+.ev details p{margin:4px 0 0;color:#dfe7e3}
+.ev details a{color:var(--lila)}
+.vacio{color:var(--salvia);margin-top:20px}
+</style>
+<section class="band cp" id="cuenta-publica">
+  <div class="wrap">
+    <h2>Cuenta pública</h2>
+    <p class="sub">todo lo que hemos hecho, por fecha</p>
+    <div class="fil" id="tipoChips" role="group" aria-label="Filtrar por tipo">
+      <button class="chip t" data-t="" aria-pressed="true">Todo</button>
+      <button class="chip t" data-t="Actividad" aria-pressed="false">Actividades</button>
+      <button class="chip t" data-t="Hecho clave" aria-pressed="false">Hechos clave</button>
+    </div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<style>
+.sol{background:var(--lila);color:var(--tinta);position:relative;overflow:hidden}
+.sol .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.sol p{max-width:56ch;margin:14px 0 0}
+.sol ul{margin:14px 0 0;padding-left:20px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--tinta);color:var(--crema);text-decoration:none;font-weight:800;font-size:19px;padding:16px 26px;border-radius:32px;margin-top:22px;min-height:44px}
+.btn:hover{background:var(--verde)}
+.btn svg{width:22px;height:22px}
+.priv{font-size:15px;margin-top:12px}
+.arrow{justify-self:center;width:min(220px,60%)}
+@media(max-width:760px){.sol .wrap{grid-template-columns:minmax(0,1fr)}.arrow{display:none}}
+</style>
+<section class="band sol" id="solicitudes">
+  <div class="wrap">
+    <div>
+      <h2>Solicitudes e inquietudes</h2>
+      <p class="sub">el programa también lo escribimos entre todos</p>
+      <p>¿Tienes una idea de proyecto, un problema en el campus o algo que te preocupa? Escríbeme. Puedes contarme, por ejemplo:</p>
+      <ul><li>una propuesta de actividad o proyecto nuevo,</li><li>un problema de infraestructura o de algún ramo,</li><li>una inquietud personal o de tu generación.</li></ul>
+      <a class="btn" id="formBtn" href="#solicitudes">Enviar solicitud <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="priv" id="formNota">Lo que envíes me llega solo a mí y no se publica.</p>
+    </div>
+    <svg class="arrow" viewBox="0 0 200 200" aria-hidden="true"><path d="M40 30 L150 100 L40 170" fill="none" stroke="#f3f1ef" stroke-width="38" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+<style>
+footer{background:var(--verde);color:var(--crema)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer .nau{height:44px;width:auto}
+footer p{margin:0;font-size:15px;color:var(--menta)}
+footer a{color:var(--crema)}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <img class="nau" src="assets/nau-claro.png" alt="nau!" width="906" height="273">
+    <p id="pie">Gabriel Vilugrón Gálvez · Consejero Territorial Ingeniería + LICC · 13 de noviembre de 2026 al 13 de noviembre de 2027</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="datos.js"></script>
+<script>
+{
+const CFG=window.CONFIG||{};
+const PIL=[
+ {n:'Apoyo académico',i:'assets/academico.png'},
+ {n:'Vida universitaria',i:'assets/vida.png'},
+ {n:'Salud mental',i:'assets/salud.png'},
+ {n:'Rol público',i:'assets/rolpublico.png'},
+ {n:'Memoria',i:'assets/memoria.png'},
+ {n:'Contingencia',i:'assets/contingencia.svg'},
+ {n:'Sustentabilidad',i:'assets/sustentabilidad.svg'}
+];
+const EST={'Por iniciar':'#b0d6c1','Planificando':'#dcb8fe','En curso':'#7e95eb','Realizado':'#0a7560','En pausa':'#ea8281'};
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MC=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const cap=s=>{s=String(s??'').trim();return s?s[0].toUpperCase()+s.slice(1).toLowerCase():s};
+
+let PR=[],CU=[];
+const F={p:'',o:'',e:'',q:'',t:''};
+
+function pil(n){
+  let p=PIL.find(x=>norm(x.n)===norm(n));
+  if(!p){p={n:String(n).trim(),i:''};PIL.push(p)}
+  return p;
+}
+function icon(n){
+  const p=pil(n);
+  return p.i?`<img src="${esc(p.i)}" alt="" width="72" height="72">`:`<span class="gen" aria-hidden="true">${esc(p.n[0]||'?')}</span>`;
+}
+function parseDate(s){
+  s=String(s??'').trim();let m;
+  if(m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return new Date(+m[1],m[2]-1,+m[3]);
+  if(m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/)){let y=+m[3];if(y<100)y+=2000;return new Date(y,m[2]-1,+m[1])}
+  return null;
+}
+function csv(text){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;
+    else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c;
+  }
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  const h=(rows.shift()||[]).map(norm);
+  return rows.filter(r=>r.some(v=>v.trim())).map(r=>{const o={};h.forEach((k,i)=>{o[k]=(r[i]??'').trim()});return o});
+}
+const get=(o,...ks)=>{for(const k of ks){for(const key in o){if(key.startsWith(k)&&o[key])return o[key]}}return ''};
+const oculto=o=>['no','n','false','0'].includes(norm(get(o,'mostrar')));
+
+function fromSheetP(rows){
+  return rows.filter(o=>!oculto(o)&&get(o,'nombre')).map(o=>({
+    id:get(o,'id'),nombre:get(o,'nombre'),desc:get(o,'descripcion'),
+    pilares:Object.keys(o).filter(k=>k.startsWith('pilar')).map(k=>o[k]).filter(Boolean),
+    origen:cap(get(o,'origen'))||'Del programa',estado:cap(get(o,'estado'))||'Por iniciar',
+    avance:Math.max(0,Math.min(100,parseFloat(String(get(o,'avance')).replace('%','').replace(',','.'))||0)),
+    nota:get(o,'nota')
+  }));
+}
+function fromSheetC(rows){
+  return rows.filter(o=>!oculto(o)&&get(o,'titulo')).map(o=>({
+    fecha:get(o,'fecha'),tipo:norm(get(o,'tipo')).startsWith('hecho')?'Hecho clave':'Actividad',
+    titulo:get(o,'titulo'),desc:get(o,'descripcion'),proyecto:get(o,'proyecto'),enlace:get(o,'enlace')
+  }));
+}
+function fixOrigen(x){const n=norm(x.origen);x.origen=n.startsWith('adapt')?'Adaptado':n.startsWith('nuev')?'Nuevo':'Del programa';const e=Object.keys(EST).find(k=>norm(k)===norm(x.estado));x.estado=e||'Por iniciar';return x}
+
+/* ---- Render ---- */
+function periodo(){
+  const p=CFG.periodo||{inicio:'2026-11-13',fin:'2027-11-13'};
+  const a=parseDate(p.inicio),b=parseDate(p.fin),hoy=new Date();hoy.setHours(0,0,0,0);
+  const tot=Math.round((b-a)/864e5),d=Math.min(tot,Math.max(0,Math.round((hoy-a)/864e5)+1));
+  $('#perTxt').textContent=`Día ${d} de ${tot} del periodo`;
+  $('#perPct').textContent=`${a.getDate()} ${MC[a.getMonth()]} ${a.getFullYear()} → ${b.getDate()} ${MC[b.getMonth()]} ${b.getFullYear()}`;
+  $('#perBar').style.width=(100*d/tot).toFixed(1)+'%';
+}
+function kpis(){
+  $('#kTot').textContent=PR.length;
+  $('#kOk').textContent=PR.filter(x=>x.estado==='Realizado').length;
+  $('#kCur').textContent=PR.filter(x=>x.estado==='En curso').length;
+  $('#kCta').textContent=CU.length;
+  $('#oP').textContent=PR.filter(x=>x.origen==='Del programa').length;
+  $('#oA').textContent=PR.filter(x=>x.origen==='Adaptado').length;
+  $('#oN').textContent=PR.filter(x=>x.origen==='Nuevo').length;
+}
+function board(){
+  PR.forEach(x=>x.pilares.forEach(pil));
+  $('#pilBoard').innerHTML=PIL.map(p=>{const n=PR.filter(x=>x.pilares.some(q=>norm(q)===norm(p.n))).length;
+    return `<button data-p="${esc(p.n)}">${icon(p.n)}<span>${esc(p.n)}</span><small>${n} ${n===1?'proyecto':'proyectos'}</small></button>`}).join('');
+  $('#pilChips').innerHTML=`<button class="chip t" data-p="" aria-pressed="${!F.p}">Todos</button>`+PIL.map(p=>`<button class="chip" data-p="${esc(p.n)}" aria-pressed="${norm(F.p)===norm(p.n)}">${icon(p.n)}${esc(p.n)}</button>`).join('');
+}
+function card(x){
+  return `<article class="card" id="p-${esc(x.id)}">
+   <div class="ic">${x.pilares.map(icon).join('')}</div>
+   <h3>${esc(x.nombre)}</h3>
+   <p>${esc(x.desc)}</p>
+   ${x.avance>0?`<div class="av"><div><i style="width:${x.avance}%"></i></div>${Math.round(x.avance)}%</div>`:''}
+   ${x.nota?`<p class="nota">${esc(x.nota)}</p>`:''}
+   <div class="tags"><span class="tag"><i style="background:${EST[x.estado]}"></i>${esc(x.estado)}</span><span class="tag o-${x.origen==='Del programa'?'P':x.origen}">${esc(x.origen)}</span>${x.pilares.map(p=>`<span class="tag">${esc(pil(p).n)}</span>`).join('')}</div>
+  </article>`;
+}
+function cards(){
+  const q=norm(F.q);
+  const xs=PR.filter(x=>(!F.p||x.pilares.some(p=>norm(p)===norm(F.p)))&&(!F.o||x.origen===F.o)&&(!F.e||x.estado===F.e)&&(!q||norm(x.nombre+' '+x.desc).includes(q)));
+  $('#cards').innerHTML=xs.length?xs.map(card).join(''):'<p class="none">No hay proyectos con estos filtros.</p>';
+  $('#count').textContent=`${xs.length} de ${PR.length} proyectos`+(F.p?` en ${pil(F.p).n}`:'');
+}
+function timeline(){
+  const xs=CU.map(c=>({...c,d:parseDate(c.fecha)})).filter(c=>c.d&&(!F.t||c.tipo===F.t)).sort((a,b)=>b.d-a.d);
+  if(!xs.length){$('#tl').innerHTML='<p class="vacio">Todavía no hay registros de este tipo.</p>';return}
+  let last='',h='';
+  xs.forEach(c=>{
+    const m=MES[c.d.getMonth()]+' '+c.d.getFullYear();
+    if(m!==last){h+=`<p class="mes">${m}</p>`;last=m}
+    const p=c.proyecto&&PR.find(x=>norm(x.id)===norm(c.proyecto));
+    const link=/^https:\/\//i.test(c.enlace)?` <a href="${esc(c.enlace)}" target="_blank" rel="noopener">Ver más</a>`:'';
+    h+=`<article class="ev"><div class="dia">${c.d.getDate()}<small>${MC[c.d.getMonth()]}</small></div><div>
+      <h3>${esc(c.titulo)}</h3>
+      <div class="meta"><span class="k ${c.tipo==='Hecho clave'?'h':''}">${esc(c.tipo)}</span>${p?`<a class="k p" href="#p-${esc(p.id)}" data-go="${esc(p.id)}">${esc(p.nombre)}</a>`:''}</div>
+      ${c.desc||link?`<details><summary>Ver descripción</summary><p>${esc(c.desc)}${link}</p></details>`:''}
+    </div></article>`;
+  });
+  $('#tl').innerHTML=h;
+}
+function estados(){
+  $('#fE').innerHTML='<option value="">Cualquier estado</option>'+Object.keys(EST).map(e=>`<option>${e}</option>`).join('');
+}
+function form(){
+  const b=$('#formBtn');
+  if(/^https:\/\//i.test(CFG.formulario||'')){b.href=CFG.formulario;b.target='_blank';b.rel='noopener'}
+  else{b.removeAttribute('href');b.style.opacity=.55;b.setAttribute('aria-disabled','true');$('#formNota').textContent='El formulario estará disponible muy pronto.'}
+  if(/^https:\/\//i.test(CFG.instagram||'')){$('#pie').insertAdjacentHTML('beforeend',` · <a href="${esc(CFG.instagram)}" target="_blank" rel="noopener">Instagram</a>`)}
+}
+function all(){kpis();board();cards();timeline()}
+
+function setP(p){F.p=p;document.querySelectorAll('#pilChips .chip').forEach(c=>c.setAttribute('aria-pressed',norm(c.dataset.p)===norm(p)));cards()}
+$('#pilChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setP(b.dataset.p)});
+$('#pilBoard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setP(b.dataset.p);$('#proyectos').scrollIntoView({behavior:'smooth'})});
+$('#fO').addEventListener('change',e=>{F.o=e.target.value;cards()});
+$('#fE').addEventListener('change',e=>{F.e=e.target.value;cards()});
+$('#fQ').addEventListener('input',e=>{F.q=e.target.value;cards()});
+$('#tipoChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;F.t=b.dataset.t;document.querySelectorAll('#tipoChips .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));timeline()});
+$('#tl').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;e.preventDefault();F.p='';F.o='';F.e='';F.q='';$('#fO').value='';$('#fE').value='';$('#fQ').value='';setP('');const el=document.getElementById('p-'+a.dataset.go);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.borderColor='var(--rosa)';setTimeout(()=>el.style.borderColor='',1800)}});
+
+/* ---- Carga ---- */
+const D=window.DATOS||{proyectos:[],cuenta:[]};
+PR=D.proyectos.map(x=>fixOrigen({...x}));CU=D.cuenta.slice();
+periodo();estados();form();all();
+
+async function load(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return csv(await r.text())}
+if(CFG.proyectosCSV){load(CFG.proyectosCSV).then(r=>{const p=fromSheetP(r).map(fixOrigen);if(p.length){PR=p;all()}}).catch(e=>console.warn('Proyectos: no se pudo leer la planilla',e))}
+if(CFG.cuentaCSV){load(CFG.cuentaCSV).then(r=>{CU=fromSheetC(r);all()}).catch(e=>console.warn('Cuenta pública: no se pudo leer la planilla',e))}
+}
+</script>
+</body>
+</html>
